@@ -11,6 +11,17 @@ how wide. Based on: https://github.com/coldneuro/SystemBarIndicator
 
 It makes no network requests at all: no update check, no telemetry.
 
+![The bar on the taskbar in the Icons look: CPU load and temperature, GPU load and temperature, RAM and VRAM in GB, power in watts, then disk and network bars and the FPS on a second row](docs/bar.png)
+
+The bar above uses the **Icons** look with two rows. Everything on it is placed and sized
+in the settings window, in the **Layout** box:
+
+<img src="docs/settings.png" alt="The settings window: Appearance, Values, Layout with its draggable tiles, Behaviour, Colours and Icons boxes, the live graphs underneath, and the row of themes at the bottom" width="760">
+
+Click the bar and it opens the history graphs:
+
+<img src="docs/graphs.png" alt="The graph pop-up: charts for CPU, CPU temperature, GPU, GPU temperature, VRAM, RAM, power, disk read and write, network download and upload" width="420">
+
 ## What it shows
 
 | Value | What you see |
