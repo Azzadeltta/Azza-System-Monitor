@@ -9,7 +9,10 @@
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>false</SelfContained>
     <PublishReadyToRun>true</PublishReadyToRun>
-    <AssemblyName>SystemBarIndicator</AssemblyName>
+    <!-- The exe is named after the app (AppIdentity.Id); namespaces and projects keep the old name. -->
+    <AssemblyName>AzzaSystemMonitor</AssemblyName>
+    <AssemblyTitle>Azza's System Monitor</AssemblyTitle>
+    <Product>Azza's System Monitor</Product>
     <RootNamespace>SystemBarIndicator</RootNamespace>
     <ApplicationIcon>appicon.ico</ApplicationIcon>
   </PropertyGroup>

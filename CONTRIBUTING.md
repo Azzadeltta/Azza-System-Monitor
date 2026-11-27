@@ -48,8 +48,8 @@ work on everything else. To test the temperature path, install with
 
 ## Releasing
 
-Maintainer-only, and manual: bump `<Version>`, close the `Unreleased` section of the
-changelog, tag, then publish a `win-x64` zip with the release. The exact steps are in
+Manual: bump `<Version>`, add the changelog section, build and test, then build the setup
+with `installer/build.ps1`. The exact steps are in
 [deploy/README.md](deploy/README.md#releasing).
 
 ## Commit messages

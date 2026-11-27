@@ -18,5 +18,11 @@ namespace SystemBarIndicator.Models
         public float DiskUsagePercent { get; set; }
         public float NetDown { get; set; }
         public float NetUp { get; set; }
+
+        /// <summary>Frames per second (see <see cref="Monitoring.FrameCounter"/>); 0 while nothing presents frames.</summary>
+        public float Fps { get; set; }
+
+        /// <summary>Processor + graphics card power draw in watts (see <see cref="Monitoring.PowerDraw"/>); 0 while unknown.</summary>
+        public float PowerWatts { get; set; }
     }
 }

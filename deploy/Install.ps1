@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Installs SystemBar Indicator for the current user: publishes the app, registers a
+    Installs Azza's System Monitor for the current user: publishes the app, registers a
     scheduled task that launches it elevated WITHOUT a UAC prompt, and creates a desktop
     shortcut that triggers the task silently.
 
@@ -40,8 +40,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$AppName  = 'SystemBarIndicator'
-$TaskName = 'SystemBarIndicator'
+$AppName  = 'AzzaSystemMonitor'
+$TaskName = 'AzzaSystemMonitor'
 
 $RepoRoot   = Split-Path -Parent $PSScriptRoot
 $Project    = Join-Path $RepoRoot 'src\SystemBarIndicator.App'
@@ -49,7 +49,7 @@ $InstallDir = Join-Path $env:LOCALAPPDATA "Programs\$AppName"
 $Exe        = Join-Path $InstallDir "$AppName.exe"
 $Vbs        = Join-Path $InstallDir 'launch.vbs'
 $Desktop    = [Environment]::GetFolderPath('Desktop')
-$Lnk        = Join-Path $Desktop 'SystemBar Indicator.lnk'
+$Lnk        = Join-Path $Desktop 'Azza''s System Monitor.lnk'
 $User       = "$env:USERDOMAIN\$env:USERNAME"
 
 function Test-Admin {
@@ -63,8 +63,10 @@ function Register-Task {
 
     $action    = New-ScheduledTaskAction -Execute $ExePath
     $principal = New-ScheduledTaskPrincipal -UserId $User -LogonType Interactive -RunLevel Highest
+    # Parallel, not IgnoreNew: a second launch must actually start, so it can ask the running
+    # instance to bring its bar back from the tray (it then exits on the single-instance mutex).
     $settings  = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
-                    -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew -StartWhenAvailable
+                    -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances Parallel -StartWhenAvailable
 
     $params = @{
         TaskName    = $TaskName
@@ -72,7 +74,7 @@ function Register-Task {
         Action      = $action
         Principal   = $principal
         Settings    = $settings
-        Description = 'SystemBar Indicator - run elevated without UAC prompt'
+        Description = 'Azza''s System Monitor - run elevated without UAC prompt'
         Force       = $true
     }
     if ($Logon) {
@@ -120,7 +122,7 @@ $sc.Arguments        = '"' + $Vbs + '"'
 $sc.WorkingDirectory = $InstallDir
 $sc.IconLocation     = "$Exe,0"
 $sc.WindowStyle      = 7
-$sc.Description       = 'SystemBar Indicator'
+$sc.Description       = 'Azza''s System Monitor'
 $sc.Save()
 [void][System.Runtime.InteropServices.Marshal]::ReleaseComObject($ws)
 
@@ -131,7 +133,7 @@ $b[0x15] = $b[0x15] -band (-bnot 0x20)
 [System.IO.File]::WriteAllBytes($Lnk, $b)
 
 Write-Host ""
-Write-Host "Done. Double-click 'SystemBar Indicator' on the desktop to launch (no UAC prompt)."
+Write-Host "Done. Double-click 'Azza's System Monitor' on the desktop to launch (no UAC prompt)."
 if ($AutoStart) { Write-Host "Auto-start at logon is ENABLED." }
 Write-Host ""
 Write-Host "Note: CPU temperature also needs the PawnIO driver (https://pawnio.eu), installed"

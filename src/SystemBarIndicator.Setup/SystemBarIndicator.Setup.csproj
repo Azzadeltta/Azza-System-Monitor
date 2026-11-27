@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The setup people see: one window in the settings window's style (same controls, same
+    palette). It carries the real installer - the Inno Setup program built from
+    installer/AzzaSystemMonitor.iss - inside itself and runs it silently with the chosen
+    options. installer/build.ps1 publishes this project with -p:PayloadPath=<that exe>;
+    built without it (dotnet build, the IDE) the window still opens, for working on its look.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>AzzaSystemMonitor-Setup</AssemblyName>
+    <RootNamespace>SystemBarIndicator.Setup</RootNamespace>
+    <AssemblyTitle>Azza's System Monitor Setup</AssemblyTitle>
+    <Product>Azza's System Monitor</Product>
+    <ApplicationIcon>..\SystemBarIndicator.App\appicon.ico</ApplicationIcon>
+    <IsPackable>false</IsPackable>
+    <!-- Framework-dependent, stated here and not only on the command line: published
+         self-contained, the single file is 120 MB instead of under 5. -->
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The settings window's controls, shared as source: one look, one place to change it. -->
+    <Compile Include="..\SystemBarIndicator.App\ModernControls.cs" Link="ModernControls.cs" />
+    <Compile Include="..\SystemBarIndicator.App\ThemeToggle.cs" Link="ThemeToggle.cs" />
+    <EmbeddedResource Include="..\SystemBarIndicator.App\appicon.ico" LogicalName="appicon.ico" />
+    <EmbeddedResource Include="$(PayloadPath)" LogicalName="payload.exe" Condition="'$(PayloadPath)' != ''" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SystemBarIndicator.Core\SystemBarIndicator.Core.csproj" />
+  </ItemGroup>
+
+</Project>

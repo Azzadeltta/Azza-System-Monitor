@@ -12,7 +12,7 @@ namespace SystemBarIndicator
         private static readonly object _lock = new();
         private static readonly string _logPath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "SystemBarIndicator", "app.log");
+            SystemBarIndicator.Configuration.AppIdentity.Id, "app.log");
 
         public static void Error(string context, Exception ex)
         {

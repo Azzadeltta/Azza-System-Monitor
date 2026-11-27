@@ -17,6 +17,8 @@ namespace SystemBarIndicator.Models
         public float DiskWrite { get; set; }
         public float NetDown { get; set; }
         public float NetUp { get; set; }
+        public float Fps { get; set; }
+        public float PowerWatts { get; set; }
     }
 
     public class DataHistory

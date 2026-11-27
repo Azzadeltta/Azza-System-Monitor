@@ -1,0 +1,221 @@
+Azza's System Monitor - patch notes
+Newest version first.
+
+
+Version 2.0.0  (2026-11-27)
+===========================
+*** MAJOR UPDATE ***
+Changes since 1.0.5. The bar is now arranged by dragging, it has new looks, and
+the settings window was rebuilt around that. Your settings are kept; see
+"When you update" at the end for the few things that change by themselves.
+
+Arranging the bar
+- New "Layout" box in the settings, in place of the "Top row" and "Bottom row"
+  tick lists. Every value is a tile. Drag a tile to move it along a row, to the
+  other row, or to "Not shown" to hide it. A copy of the tile follows the mouse
+  and a dashed outline shows where it will land.
+- Any order you like: nothing has a fixed place any more (FPS can sit anywhere).
+- Drag a tile's right edge to make it wider. Disk and network bars get longer;
+  the other values get room after them.
+- Ctrl+click several tiles to select them together: dragging the edge of one
+  then gives all of them exactly the same width (for example DSK and NET).
+- The widths are yours now. The bar no longer stretches or lines up a row by
+  itself, and a shorter row simply ends earlier.
+- Snapping: when a divider on one row comes within a few pixels of a divider
+  on the other row, the two lock into line.
+- Each bar has its own arrangement. "Bar 1 / Bar 2" picks the bar to arrange;
+  bar 2 follows bar 1 until you change it. "Import bar 1" copies bar 1's
+  arrangement to bar 2, and "Reset" puts the default back.
+- CPU and GPU are one tile each, with their temperature. Click the tile to
+  choose what it shows: load, temperature, or both.
+- VRAM usage and VRAM temperature are two separate tiles.
+
+Bar looks
+- New "Look" choice under Layout, for both bars:
+    Classic    - the look so far: label beside its value, thin dividers.
+    Icons      - small solid pictures in place of the text labels.
+    Stacked *  - the label above its value, in narrower tiles.
+                 * Stacked uses both lines of the bar, so it does not allow
+                   two rows: all tiles are shown in one row.
+- New "Icons" box: with "My icon colours" ticked, every icon of the
+  Icons look gets a colour of its own. Off, the icons take the label colour.
+
+Values and graphs
+- New "VRAM in GB": shows the video memory in use on the graphics card in
+  gigabytes (2.8GB) instead of a percentage, like "RAM in GB".
+- New "Circle graphs": shows the live graphs in the settings and the graph
+  pop-up as round dials - the value in the middle, a short history line under
+  it - in the same colour the value has on the bar.
+- Live graphs in the settings: a chart whose partner is switched off (VRAM
+  without VRAM temperature, say) now fills the whole row instead of leaving
+  the other half empty.
+
+Colours
+- New colour picker in place of the Windows one, wherever a colour is chosen:
+  a colour wheel, brightness, transparency, a HEX box you can type or paste
+  into, the new colour beside the old one, your recent colours, and a Default
+  button.
+- Colours can now be partly transparent (not the bar background, which keeps
+  its own "Background" slider).
+- Three new themes: Dusk, Harbour and Cyberpunk, right after Aurora.
+- New "Custom theme" button at the end of the theme list: make a theme of
+  your own by picking its six colours - window, boxes, box borders, the two
+  ends of the gradient, and the text on the gradient - with a sample that
+  changes as you pick.
+- Removed: the Lavender and Graphite themes. If you used one of them, the app
+  goes back to Aurora.
+- Removed: "Fixed colour per value". The three "Dynamic" choices remain.
+
+The settings window
+- It is an ordinary window now: resize it or maximize it. Larger than its
+  contents, it keeps them centred; smaller, it scrolls - with scroll bars in
+  the app's own colours, and with the mouse wheel.
+- Every box folds down to its title with a click on the title (the small arrow
+  in its corner). The window follows, and remembers what you folded.
+- Every box except the live graphs has a reset mark (a circling arrow) next to
+  that arrow: it puts the settings of that box alone back to their defaults,
+  after asking first.
+
+When you update
+- Your arrangement is carried over. A load and its temperature that were on
+  different rows are one tile now, on the load's row.
+- If you used "Fixed colour per value", the colours go back to "Dynamic".
+- Rows are no longer stretched to the same width. To line things up, drag the
+  tile edges; snapping does the last pixels.
+
+
+Version 1.0.5  (2026-11-26)
+===========================
+Changes since 1.0.4.
+
+- Fixed: GPU usage stayed at 0 % during games on PCs that have both a graphics
+  card and graphics built into the processor. The app was reading the built-in
+  one, which sits idle while the card does the work. GPU usage now comes from
+  the graphics card.
+
+- Fixed, same cause: VRAM usage showed how full the built-in graphics' small
+  memory was instead of the graphics card's. It now shows the card's.
+
+
+Version 1.0.4  (2026-11-26)
+===========================
+Changes since 1.0.3.
+
+- Settings, Colours: "Dynamic" and "Dynamic with app's theme" now show their
+  three colours underneath - Low, Medium and High - like the other two modes.
+  They are samples only and cannot be changed; the ones under "Dynamic with
+  app's theme" follow the theme you pick.
+
+
+Version 1.0.3  (2026-11-26)
+===========================
+Changes since 1.0.2.
+
+- Settings, Colours: the colour swatches now sit directly under the choice they
+  belong to - Low / Medium / High under "Dynamic with my colours", and the
+  per-value colours under "Fixed colour per value". The two headings above
+  them ("My colours, by load" and "Fixed colour per value") are gone; the
+  choice itself says what they are.
+
+
+Version 1.0.2  (2026-11-26)
+===========================
+Changes since 1.0.1.
+
+- Graph pop-up: the FPS chart now sits at the bottom, below disk and network.
+  It comes and goes with the game in front, so the charts that are always
+  there no longer move when it appears.
+
+- Graph pop-up: CPU temperature, GPU temperature and Power (CPU + GPU) show
+  their highest reading under the title ("max 61C", "max 142W"), the way disk
+  and network already do. It is the highest value in the history on screen
+  (about the last two minutes at the default update rate), not since start.
+
+- Colours: a new "High always in" tick box with a colour next to it. When
+  ticked, a value in its HIGH state is always shown in that colour, whichever
+  colour mode is chosen - pure red (FF0000) unless you pick another. High
+  means: 80 C and up, 80 % load and up (RAM 90 %), power close to the supply's
+  limit, 60 FPS or less. Off by default.
+
+
+Version 1.0.1  (2026-11-26)
+===========================
+Changes since 1.0.0.
+
+- The monitor refresh rate shown in the FPS cell (while no game or app in front
+  is drawing frames) is no longer always white. It now follows the Colours
+  setting:
+    Dynamic                    - green
+    Dynamic with app's theme   - the theme's first colour (teal for Aurora)
+    Dynamic with my colours    - your "Low" colour
+    Fixed colour per value     - a colour of its own: the new "Refresh rate"
+                                 swatch next to FPS
+  A measured FPS is coloured as before.
+
+- The zip now carries this file, patchnotes.txt, instead of CHANGELOG.txt. Each
+  new version adds its changes at the top.
+
+
+Version 1.0.0  (2026-11-26)
+===========================
+First release of Azza's System Monitor.
+
+What it is
+  A small system monitor that lives on the Windows taskbar. It shows what your
+  PC is doing at a glance, in one or two rows of numbers, and stays on top of
+  the taskbar without getting in the way. It is private software: it makes no
+  network requests and has no auto-update.
+
+What it shows
+- CPU load and temperature.
+- GPU load and temperature.
+- Video memory (VRAM) usage and temperature.
+- RAM, as a percentage or in GB.
+- Power draw of the processor and graphics card together, in watts, coloured
+  against the rating of your power supply.
+- FPS of the game or app in front, measured without touching the game. While
+  nothing is drawing frames it shows the refresh rate of the monitor the bar
+  is on.
+- Disk read and write, and network download and upload, as bars or numbers.
+
+The bar
+- One or two rows; every value can go on the top row, the bottom row or be
+  switched off.
+- Drag it anywhere. It remembers its place and grows to the right, so its left
+  edge stays where you put it. It can be locked, or made click-through.
+- A second bar for a second monitor, with its own spacing and its own
+  bars-or-numbers choice.
+- Text and background opacity, font size, row spacing and horizontal spacing
+  are all adjustable.
+
+Graphs
+- Click the bar for a pop-up with a history chart per value, two to a row,
+  naming your processor, graphics card and memory.
+- The same charts live inside the settings window.
+
+Looks
+- Twelve colour themes (Aurora is the default), each in dark or light. The
+  theme colours the settings window, the menu, the graphs, the bar's disk and
+  network indicators and the app's icon on the taskbar and in the tray.
+- Four ways to colour the values: by load in green / yellow / red, by load in
+  the theme's colours, by load in three colours of your own, or one fixed
+  colour per value.
+- Disk and network in the theme's colours, the classic colours, or your own.
+
+Settings and setup
+- A settings window in the app's own style, with everything applied as you
+  change it.
+- Its own setup window: start with Windows, temperatures / FPS / power (which
+  need administrator rights, given once through a scheduled task so the app
+  never asks again), a desktop shortcut, and a choice of install folder.
+- Runs in the tray; the right-click menu opens the graphs, the settings and
+  resets the bar positions.
+
+Needs
+- Windows 10 (2004 or later) or Windows 11, 64-bit, and the .NET 10 Desktop
+  Runtime.
+- For the CPU temperature and CPU power only: the free PawnIO driver
+  (pawnio.eu).
+
+Azza's System Monitor continues from SystemBar Indicator (last version 2.3.0)
+under a new name; its settings are carried over on first start.

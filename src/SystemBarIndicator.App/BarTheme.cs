@@ -25,6 +25,8 @@ namespace SystemBarIndicator
         public Font MainFont { get; private set; } = null!;
         public Font SmallFont { get; private set; } = null!;
         public Brush Dim { get; private set; } = null!;
+        /// <summary>A value with no load meaning (FPS): plain, high-contrast text.</summary>
+        public Brush Value { get; private set; } = null!;
         public Pen Separator { get; private set; } = null!;
         public Brush Track { get; private set; } = null!;
 
@@ -44,12 +46,35 @@ namespace SystemBarIndicator
         public static readonly Brush Orange = new SolidBrush(Color.FromArgb(255, 152, 0));
         public static readonly Brush Yellow = new SolidBrush(Color.FromArgb(255, 193, 7));
         public static readonly Brush Green = new SolidBrush(Color.FromArgb(76, 175, 80));
-        // The network colours match the overlay charts (Net DL / Net UL).
-        public static readonly Brush NetDown = new SolidBrush(Color.FromArgb(237, 137, 54));
-        public static readonly Brush NetUp = new SolidBrush(Color.FromArgb(38, 198, 218));
-        // Disk gets its own colour pair (purple/pink) so it is not confused with network.
-        public static readonly Brush DiskRead = new SolidBrush(Color.FromArgb(171, 71, 188));
-        public static readonly Brush DiskWrite = new SolidBrush(Color.FromArgb(236, 64, 122));
+        // Disk and network share ONE pair, the app's two accent colours (the settings window's
+        // gradient ends): teal for what comes in — read, download — and violet for what goes
+        // out — write, upload. The labels (DSK / NET) and the arrows tell the two sections
+        // apart; the colour says the direction. (Up to 2.3.0 each had its own pair:
+        // purple/pink and orange/cyan.) The violet is a shade lighter than the settings
+        // window's, to stay readable as small text on a dark bar.
+        public static readonly SolidBrush FlowIn = new(Color.FromArgb(22, 212, 180));
+        public static readonly SolidBrush FlowOut = new(Color.FromArgb(150, 124, 255));
+        // Half-way between the two: the middle step when the value colours follow the load in
+        // the app's own colours (ValueColorModes.Theme).
+        public static readonly SolidBrush FlowMid = new(Color.FromArgb(86, 168, 240));
+
+        /// <summary>
+        /// Points the three accent brushes at an app theme's gradient (UiPalette.Theme): what
+        /// comes in takes its right-hand end, what goes out its left-hand end, the middle step a
+        /// blend - each lightened where needed to stay readable as small text on a dark bar.
+        /// The brushes are the same objects throughout (only their colour changes), so
+        /// NetDown, DiskRead and the rest follow by themselves. UI thread only.
+        /// </summary>
+        public static void SetAccents(Color start, Color end)
+        {
+            FlowIn.Color = UiPalette.Legible(end, 135);
+            FlowOut.Color = UiPalette.Legible(start, 135);
+            FlowMid.Color = UiPalette.Legible(UiPalette.Mix(start, end, 0.5f), 135);
+        }
+        public static readonly Brush NetDown = FlowIn;
+        public static readonly Brush NetUp = FlowOut;
+        public static readonly Brush DiskRead = FlowIn;
+        public static readonly Brush DiskWrite = FlowOut;
 
         private BarTheme()
         {
@@ -78,8 +103,11 @@ namespace SystemBarIndicator
         {
             float scale = (float)settings.FontScale;
 
-            MainFont = Own(new Font("Segoe UI", BaseMainFontSize * scale, FontStyle.Regular));
-            SmallFont = Own(new Font("Segoe UI", BaseSmallFontSize * scale, FontStyle.Regular));
+            // The bar's text is bold: thin strokes wash out on a transparent background and
+            // over a busy taskbar. Value slots are measured from these fonts every frame, so
+            // the wider bold digits need nothing else.
+            MainFont = Own(new Font("Segoe UI", BaseMainFontSize * scale, FontStyle.Bold));
+            SmallFont = Own(new Font("Segoe UI", BaseSmallFontSize * scale, FontStyle.Bold));
             TitleFont = Own(new Font("Segoe UI", BaseTitleFontSize * scale, FontStyle.Bold));
             ValueFont = Own(new Font("Segoe UI", BaseValueFontSize * scale, FontStyle.Bold));
 
@@ -111,6 +139,7 @@ namespace SystemBarIndicator
         private void ApplyDarkPalette()
         {
             Dim = Own(new SolidBrush(Color.FromArgb(150, 150, 150)));
+            Value = Own(new SolidBrush(Color.FromArgb(230, 230, 230)));
             Separator = Own(new Pen(Color.FromArgb(60, 60, 60), 1));
             Track = Own(new SolidBrush(Color.FromArgb(55, 55, 62)));
             TitleBrush = Own(new SolidBrush(Color.FromArgb(150, 150, 170)));
@@ -122,6 +151,7 @@ namespace SystemBarIndicator
         private void ApplyLightPalette()
         {
             Dim = Own(new SolidBrush(Color.FromArgb(90, 90, 90)));
+            Value = Own(new SolidBrush(Color.FromArgb(30, 30, 30)));
             Separator = Own(new Pen(Color.FromArgb(190, 190, 190), 1));
             Track = Own(new SolidBrush(Color.FromArgb(205, 205, 212)));
             TitleBrush = Own(new SolidBrush(Color.FromArgb(90, 90, 110)));

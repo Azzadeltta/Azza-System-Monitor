@@ -28,10 +28,45 @@ namespace SystemBarIndicator.Configuration
     {
         public const string FileName = "settings.json";
 
-        /// <summary>%LOCALAPPDATA%\SystemBarIndicator\settings.json — next to app.log.</summary>
+        /// <summary>%LOCALAPPDATA%\AzzaSystemMonitor\settings.json — next to app.log.</summary>
         public static string DefaultPath => Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "SystemBarIndicator", FileName);
+            AppIdentity.Id, FileName);
+
+        /// <summary>Where the settings lived up to 2.3.0, under the app's old name.</summary>
+        public static string LegacyDefaultPath => Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            AppIdentity.LegacyId, FileName);
+
+        /// <summary>
+        /// Carries the settings over from an older version's location: if there is no file at
+        /// <paramref name="path"/> yet but one at <paramref name="legacyPath"/>, it is copied
+        /// (the old one stays, so going back to the old version still works). Never throws
+        /// and never overwrites; returns whether a file was copied.
+        /// </summary>
+        public static bool MigrateLegacy(string path, string legacyPath, out Exception? error)
+        {
+            error = null;
+            try
+            {
+                if (string.IsNullOrEmpty(path) || string.IsNullOrEmpty(legacyPath) ||
+                    File.Exists(path) || !File.Exists(legacyPath))
+                {
+                    return false;
+                }
+
+                string? directory = Path.GetDirectoryName(path);
+                if (!string.IsNullOrEmpty(directory))
+                    Directory.CreateDirectory(directory);
+                File.Copy(legacyPath, path, overwrite: false);
+                return true;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException)
+            {
+                error = ex;
+                return false;
+            }
+        }
 
         /// <summary>Loads normalized settings; on any error, the defaults.</summary>
         public static AppSettings Load(string path, out Exception? error)
