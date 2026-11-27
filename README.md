@@ -181,8 +181,8 @@ covers the fix.
 Needs the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 ```powershell
-git clone https://github.com/Azzadeltta/Azza-s-System-Monitor.git
-cd Azza-s-System-Monitor
+git clone https://github.com/Azzadeltta/Azza-System-Monitor.git
+cd Azza-System-Monitor
 dotnet build -c Release                          # warnings are errors
 dotnet test  -c Release                          # unit tests
 dotnet run --project src/SystemBarIndicator.App  # run it (not elevated: no temperatures)
