@@ -7,7 +7,7 @@
 A small system monitor that lives on the Windows taskbar. It shows what your PC is doing at
 a glance — CPU, GPU, RAM, video memory, power, FPS, disk and network, with temperatures —
 and you arrange it yourself by dragging: what is shown, in which order, on which row, and
-how wide.
+how wide. Based on: https://github.com/coldneuro/SystemBarIndicator
 
 It makes no network requests at all: no update check, no telemetry.
 
